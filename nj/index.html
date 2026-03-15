@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NJ DMV Driver Exam – Study Guide & Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1628;
+            --navy2: #132040;
+            --navy3: #1e3058;
+            --gold: #f5c842;
+            --gold2: #e0b030;
+            --green: #22c55e;
+            --red: #ef4444;
+            --text: #e8edf5;
+            --muted: #8fa0be;
+            --card: #182237;
+            --border: #243351;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--navy);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%);
+            border-bottom: 2px solid var(--gold);
+            padding: 28px 24px 24px;
+            text-align: center;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            font-family: 'Syne', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(22px, 5vw, 36px);
+            font-weight: 800;
+            line-height: 1.1;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            color: var(--gold);
+        }
+
+        .header p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 0;
+            background: var(--navy2);
+            border-bottom: 1px solid var(--border);
+            padding: 0 16px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 14px 18px 11px;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+        }
+
+        .tab-btn.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        /* PANELS */
+        .panel {
+            display: none;
+            padding: 20px 16px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* STUDY MODE */
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .filter-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 14px;
+            transition: all .2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy);
+        }
+
+        .q-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            transition: border-color .2s;
+        }
+
+        .q-card:hover {
+            border-color: var(--navy3);
+        }
+
+        .q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px 18px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .q-num {
+            background: var(--navy3);
+            border-radius: 8px;
+            color: var(--gold);
+            font-family: 'Syne', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            min-width: 36px;
+            padding: 4px 6px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .q-text {
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .q-tag {
+            background: var(--navy3);
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 9px;
+            flex-shrink: 0;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        .q-answer {
+            background: linear-gradient(135deg, rgba(34, 197, 94, .08), rgba(34, 197, 94, .04));
+            border-top: 1px solid var(--border);
+            display: none;
+            padding: 14px 18px 14px 66px;
+        }
+
+        .q-answer.show {
+            display: block;
+        }
+
+        .answer-label {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .answer-text {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* QUIZ MODE */
+        .quiz-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .quiz-select {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            padding: 9px 14px;
+            cursor: pointer;
+        }
+
+        .btn {
+            background: var(--gold);
+            border: none;
+            border-radius: 10px;
+            color: var(--navy);
+            cursor: pointer;
+            font-family: 'Syne', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 22px;
+            transition: all .15s;
+        }
+
+        .btn:hover {
+            background: var(--gold2);
+            transform: translateY(-1px);
+        }
+
+        .btn.secondary {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn.secondary:hover {
+            background: var(--navy3);
+        }
+
+        .progress-bar-wrap {
+            background: var(--card);
+            border-radius: 6px;
+            height: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--gold), var(--gold2));
+            border-radius: 6px;
+            height: 100%;
+            transition: width .4s ease;
+        }
+
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .quiz-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 22px;
+            margin-bottom: 16px;
+        }
+
+        .quiz-q-num {
+            color: var(--gold);
+            font-family: 'Syne', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .quiz-q-text {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.55;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: var(--navy2);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            transition: all .15s;
+            text-align: left;
+            width: 100%;
+        }
+
+        .option:hover:not(:disabled) {
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+        .option:disabled {
+            cursor: default;
+        }
+
+        .option.correct {
+            background: rgba(34, 197, 94, .15);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, .13);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+        .option .letter {
+            background: var(--navy3);
+            border-radius: 6px;
+            color: var(--muted);
+            font-family: 'Syne', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 28px;
+            padding: 3px 6px;
+            text-align: center;
+        }
+
+        .option.correct .letter {
+            background: var(--green);
+            color: var(--navy);
+        }
+
+        .option.wrong .letter {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .feedback {
+            border-radius: 10px;
+            display: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 14px;
+            padding: 12px 16px;
+        }
+
+        .feedback.show {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feedback.correct-fb {
+            background: rgba(34, 197, 94, .12);
+            border: 1px solid rgba(34, 197, 94, .3);
+            color: var(--green);
+        }
+
+        .feedback.wrong-fb {
+            background: rgba(239, 68, 68, .1);
+            border: 1px solid rgba(239, 68, 68, .25);
+            color: #f87171;
+        }
+
+        .quiz-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* RESULTS */
+        .result-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px 24px;
+            text-align: center;
+        }
+
+        .result-score {
+            font-family: 'Syne', sans-serif;
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .result-label {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .result-verdict {
+            border-radius: 10px;
+            display: inline-block;
+            font-family: 'Syne', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            padding: 10px 24px;
+        }
+
+        .result-verdict.pass {
+            background: rgba(34, 197, 94, .15);
+            color: var(--green);
+            border: 1px solid rgba(34, 197, 94, .3);
+        }
+
+        .result-verdict.fail {
+            background: rgba(239, 68, 68, .1);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, .25);
+        }
+
+        .result-breakdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: var(--navy2);
+            border-radius: 12px;
+            padding: 14px 10px;
+        }
+
+        .stat-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .stat-num.green {
+            color: var(--green);
+        }
+
+        .stat-num.red {
+            color: var(--red);
+        }
+
+        .stat-num.gold {
+            color: var(--gold);
+        }
+
+        .stat-lbl {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .missed-list {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .missed-title {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .missed-item {
+            background: var(--navy2);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--red);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+        }
+
+        .missed-item .mi-q {
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .missed-item .mi-a {
+            color: var(--green);
+            font-size: 12px;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--navy);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--navy3);
+            border-radius: 3px;
+        }
+
+        /* KEY NUMBERS PANEL */
+        .num-section {
+            margin-bottom: 28px;
+        }
+
+        .num-section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            padding: 6px 0 10px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+        }
+
+        .num-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: border-color .2s;
+        }
+
+        .num-card:hover {
+            border-color: var(--gold2);
+        }
+
+        .num-badge {
+            background: var(--navy3);
+            color: var(--gold);
+            font-family: 'Syne', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            min-width: 64px;
+            text-align: center;
+            padding: 8px 6px;
+            border-radius: 8px;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+
+        .num-badge.red {
+            color: #f87171;
+        }
+
+        .num-badge.green {
+            color: var(--green);
+        }
+
+        .num-badge.blue {
+            color: #60a5fa;
+        }
+
+        .num-badge.orange {
+            color: #fb923c;
+        }
+
+        .num-info {
+            flex: 1;
+        }
+
+        .num-label {
+            font-weight: 600;
+            font-size: 13.5px;
+            color: var(--text);
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+
+        .num-desc {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .num-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="badge">State of New Jersey · MVC</div>
+        <h1>Driver Exam <span>Study Guide</span></h1>
+        <p>Official exams + NJ Driver Manual · 228 questions · Interactive quiz</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('study')">📖 Study All Q&A</button>
+        <button class="tab-btn" onclick="switchTab('quiz')">🎯 Practice Quiz</button>
+        <button class="tab-btn" onclick="switchTab('numbers')">🔢 Key Numbers</button>
+    </div>
+
+    <div id="tab-study" class="panel active">
+        <div class="filters" id="cat-filters">
+            <button class="filter-btn active" onclick="filterCat('all', this)">All Topics</button>
+        </div>
+        <div id="q-list"></div>
+    </div>
+
+    <div id="tab-quiz" class="panel">
+        <div id="quiz-setup">
+            <div class="quiz-controls">
+                <select class="quiz-select" id="q-count-select">
+                    <option value="50" selected>50 Questions (Full Exam)</option>
+                    <option value="999">All Questions</option>
+                </select>
+                <select class="quiz-select" id="q-cat-select">
+                    <option value="all">All Topics</option>
+                </select>
+                <button class="btn" onclick="startQuiz()">Start Quiz →</button>
+            </div>
+            <div
+                style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;font-size:13px;color:var(--muted);line-height:1.7;">
+                <strong style="color:var(--text);display:block;margin-bottom:8px;">📋 NJ DMV Exam Info</strong>
+                The actual exam is <strong style="color:var(--gold)">50 questions</strong>. You need <strong
+                    style="color:var(--gold)">40 correct (80%)</strong> to pass.
+                This bank covers all official exam questions <strong style="color:var(--gold)">plus</strong> additional
+                topics from the 2025 NJ Driver Manual including road signs, points system, pedestrians, speed limits,
+                DUI penalties, and more.
+            </div>
+        </div>
+
+        <div id="quiz-active" style="display:none;">
+            <div class="quiz-meta">
+                <span id="q-counter">Question 1 of 50</span>
+                <span id="q-score-live">✓ 0 &nbsp; ✗ 0</span>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+            </div>
+            <div class="quiz-card">
+                <div class="quiz-q-num" id="qz-num"></div>
+                <div class="quiz-q-text" id="qz-text"></div>
+                <div class="options" id="qz-options"></div>
+                <div class="feedback" id="qz-feedback"></div>
+            </div>
+            <div class="quiz-nav">
+                <button class="btn" id="btn-next" onclick="nextQ()" style="display:none;">Next Question →</button>
+                <button class="btn secondary" onclick="endQuiz()">End & See Results</button>
+            </div>
+        </div>
+
+        <div id="quiz-results" style="display:none;">
+            <div class="result-card">
+                <div class="result-score" id="res-score"></div>
+                <div class="result-label">Your Score</div>
+                <div class="result-verdict" id="res-verdict"></div>
+                <div class="result-breakdown">
+                    <div class="stat-box">
+                        <div class="stat-num green" id="res-correct"></div>
+                        <div class="stat-lbl">Correct</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num red" id="res-wrong"></div>
+                        <div class="stat-lbl">Wrong</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num gold" id="res-total"></div>
+                        <div class="stat-lbl">Total</div>
+                    </div>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:center;">
+                    <button class="btn" onclick="startQuiz()">Retake Quiz</button>
+                    <button class="btn secondary" onclick="showSetup()">Change Settings</button>
+                </div>
+                <div class="missed-list" id="missed-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-numbers" class="panel">
+        <div class="num-filter-bar" id="num-filters"></div>
+        <div id="num-content"></div>
+    </div>
+
+    <script>
+        const QUESTIONS = [
+            // ─── TRAFFIC SIGNS & SIGNALS ───
+            { id: 1, cat: "Traffic Signs & Signals", q: "A triangular shaped sign is a:", opts: ["yield sign", "warning sign", "railroad sign", "stop sign"], ans: 0 },
+            { id: 2, cat: "Traffic Signs & Signals", q: "An eight-sided sign means:", opts: ["yield to other traffic", "stop", "slow down", "railroad crossing"], ans: 1 },
+            { id: 3, cat: "Traffic Signs & Signals", q: "A diamond shaped sign is a:", opts: ["yield sign", "stop sign", "warning sign", "railroad sign"], ans: 2 },
+            { id: 4, cat: "Traffic Signs & Signals", q: "A Railroad Crossing Sign is:", opts: ["Black and Red (Triangle)", "White and Blue (Square)", "Black and Yellow (Circle)", "Green and White (Diamond)"], ans: 2 },
+            { id: 5, cat: "Traffic Signs & Signals", q: "The shape of a yield sign is:", opts: ["circle in square", "triangle", "eight-sided", "diamond"], ans: 1 },
+            { id: 6, cat: "Traffic Signs & Signals", q: "The order of colors on a traffic light hung top to bottom:", opts: ["red, yellow, green", "red, green, yellow", "green, yellow, red", "yellow, green, red"], ans: 0 },
+            { id: 7, cat: "Traffic Signs & Signals", q: "A green light means:", opts: ["be ready to stop", "slow down", "slow before an intersection", "go when safe"], ans: 3 },
+            { id: 8, cat: "Traffic Signs & Signals", q: "When nearing a steady yellow or amber traffic signal, you should:", opts: ["stop immediately, do not continue", "slow down and continue with caution", "stop before entering the intersection, if you can safely do so", "speed up and continue before the light turns red"], ans: 2 },
+            { id: 9, cat: "Traffic Signs & Signals", q: "A single, solid white line across a road at an intersection means:", opts: ["no parking zone", "bus stop", "no passing", "stop behind the line for a traffic sign or light"], ans: 3 },
+            { id: 10, cat: "Traffic Signs & Signals", q: "Double solid lines in the center of a 2-way road means:", opts: ["traffic should not cross from either side", "'pass with care' road", "a 1-way street", "a divided highway"], ans: 0 },
+            { id: 11, cat: "Traffic Signs & Signals", q: "When the pavement is marked with 2 centerlines, 1 solid and 1 broken:", opts: ["passing is permitted only on the side with the broken line", "passing is permitted on either side", "passing is permitted on both sides, but only when the road is clear", "passing is not permitted on either side"], ans: 0 },
+
+            // ─── SPEED & DISTANCE ───
+            { id: 12, cat: "Speed & Distance", q: "The New Jersey speed limit in a business or residential area, unless otherwise posted, is:", opts: ["30 m.p.h.", "25 m.p.h.", "20 m.p.h.", "35 m.p.h."], ans: 1 },
+            { id: 13, cat: "Speed & Distance", q: "The speed limit in a school zone, unless otherwise posted, is:", opts: ["25 m.p.h.", "10 m.p.h.", "15 m.p.h.", "35 m.p.h."], ans: 0 },
+            { id: 14, cat: "Speed & Distance", q: "Before turning, you must signal at least:", opts: ["500 feet in advance", "100 feet in advance", "100 yards in advance", "1 block in advance"], ans: 1 },
+            { id: 15, cat: "Speed & Distance", q: "To maintain a proper following distance when driving, you should stay at least:", opts: ["3/4 of a second behind", "1/2 of a second behind", "2 seconds behind", "1 second behind"], ans: 2 },
+            { id: 16, cat: "Speed & Distance", q: "The 'two second rule' can be used at any speed to help you:", opts: ["drive within the speed limit", "bring your car out of a skid", "time traffic lights", "keep a safe following distance"], ans: 3 },
+            { id: 17, cat: "Speed & Distance", q: "When driving at night, be sure that you can stop:", opts: ["within 20 feet at all times", "within 20 feet at 30 mph", "within 20 feet at 40 mph", "within the distance you can see ahead"], ans: 3 },
+            { id: 18, cat: "Speed & Distance", q: "It is a good practice to keep a space cushion to:", opts: ["give you time to react", "give you a clear view of the road", "decrease your reaction time", "none of the above"], ans: 0 },
+
+            // ─── INTERSECTIONS & TURNING ───
+            { id: 19, cat: "Intersections & Turning", q: "When 2 roads intersect and there are no signs or signals, it is a good practice to:", opts: ["blow your horn as a warning", "be ready to stop if necessary", "pull to the right hand lane and stop", "always yield to traffic on the left"], ans: 1 },
+            { id: 20, cat: "Intersections & Turning", q: "When approaching or nearing an uncontrolled intersection you should:", opts: ["always come to a full stop", "slow down and look straight ahead", "speed up to clear intersection quickly", "reduce speed and be ready to stop"], ans: 3 },
+            { id: 21, cat: "Intersections & Turning", q: "When making a left turn from a two-way road onto a 4-lane highway, the proper way to turn is:", opts: ["approach the turn as close to the centerline as possible", "make the turn before reaching the center of the intersection", "turn into the left lane of the road going in your direction", "all of the above"], ans: 3 },
+            { id: 22, cat: "Intersections & Turning", q: "When making a left turn from a two-way road, you should get close to the:", opts: ["line nearest to the center of the road", "left lane nearest to the left curb", "right lane furthest from the center lane", "right lane nearest to the right curb"], ans: 0 },
+            { id: 23, cat: "Intersections & Turning", q: "If not prohibited by a 'no turn on red' sign, NJ law permits you to turn right on red after:", opts: ["making a full stop and checking traffic", "blowing your horn", "slowing down to check traffic", "checking traffic to your right"], ans: 0 },
+            { id: 24, cat: "Intersections & Turning", q: "You should always yield to:", opts: ["emergency vehicles", "pedestrians", "other vehicles already in the intersection", "all of the above"], ans: 3 },
+            { id: 25, cat: "Intersections & Turning", q: "You may pass on the right when:", opts: ["the driver ahead is turning left and there is a proper lane on the right", "there are no traffic signals", "entering an intersection", "there is a slow moving vehicle ahead"], ans: 0 },
+            { id: 26, cat: "Intersections & Turning", q: "Laws of New Jersey require you to keep to the right except:", opts: ["when impractical to travel on that side", "when passing", "when on a one-way street", "all of the above"], ans: 3 },
+
+            // ─── PARKING ───
+            { id: 27, cat: "Parking", q: "You may not park within how many feet of a fire hydrant?", opts: ["10 feet", "50 feet", "25 feet", "20 feet"], ans: 0 },
+            { id: 28, cat: "Parking", q: "You cannot park within how many feet of a crosswalk at an intersection?", opts: ["25 feet", "10 feet", "20 feet", "50 feet"], ans: 0 },
+            { id: 29, cat: "Parking", q: "You cannot park:", opts: ["in front of a fire hydrant", "in a bus stop", "in front of a driveway", "all of the above"], ans: 3 },
+            { id: 30, cat: "Parking", q: "When parking uphill on a street with a curb on your right, your car wheels should be:", opts: ["turned away from the curb", "turned straight ahead", "turned to the right", "turned toward the curb"], ans: 0 },
+            { id: 31, cat: "Parking", q: "When parking downhill on a street with a curb on your right, your car wheels should be:", opts: ["turned away from the curb", "turned straight ahead", "turned toward the curb", "turned to the left"], ans: 2 },
+
+            // ─── ALCOHOL & DUI ───
+            { id: 32, cat: "Alcohol & DUI", q: "Driving while under the influence of intoxicating beverages means:", opts: ["your senses or judgment are impaired by alcohol", "drinking while in the process of driving", "the driver shows obvious signs of being drunk", "driving even if the driver has had one drink"], ans: 0 },
+            { id: 33, cat: "Alcohol & DUI", q: "Studies show that the greatest number of people arrested for drunk driving have been drinking:", opts: ["beer", "whiskey", "wine", "mixed drinks"], ans: 0 },
+            { id: 34, cat: "Alcohol & DUI", q: "Which of the following drinks contain the highest alcohol content?", opts: ["5 oz of table wine", "1½ oz of whiskey", "12 oz of beer", "all of the above are about equal in content"], ans: 3 },
+            { id: 35, cat: "Alcohol & DUI", q: "A twelve-ounce can of beer has as much alcohol in it as:", opts: ["a bottle of rum", "2 martinis", "1½ ounces of 86 proof whiskey", "a pint of brandy"], ans: 2 },
+            { id: 36, cat: "Alcohol & DUI", q: "By law, you are under the influence when BAC has reached:", opts: [".01%", ".05%", ".08%", "none of the above"], ans: 2 },
+            { id: 37, cat: "Alcohol & DUI", q: "If under 21, NJ law states that you may be under the influence if your blood alcohol content is:", opts: ["More than .10% but less than .15%", "More than .05% but less than .10%", "More than .01% but less than .05%", "All of the above"], ans: 3 },
+            { id: 38, cat: "Alcohol & DUI", q: "NJ law states that if you are 21 or over you may or may not be under the influence if your blood alcohol content is:", opts: ["more than .10% but less than .15%", "more than .15% but less than .20%", "more than .05% but less than .08%", "all of the above"], ans: 2 },
+            { id: 39, cat: "Alcohol & DUI", q: "If you drink and have reached a BAC of slightly above .05%, the risk of your causing a motor vehicle accident is:", opts: ["no different", "triple", "double", "none of the above"], ans: 2 },
+            { id: 40, cat: "Alcohol & DUI", q: "If you drink beyond a BAC of .05%, the risk doubles, and at .10% the risk increases to:", opts: ["4 times as great", "10 times as great", "6 times as great", "3 times as great"], ans: 2 },
+            { id: 41, cat: "Alcohol & DUI", q: "Whether your blood alcohol content rises above legal limits depends on:", opts: ["amount you drink", "your weight", "time you take to drink", "all of the above"], ans: 3 },
+            { id: 42, cat: "Alcohol & DUI", q: "After two to four drinks, alcohol begins to impair your:", opts: ["reaction time", "coordination and balance", "judgment", "all of the above"], ans: 3 },
+            { id: 43, cat: "Alcohol & DUI", q: "If a person has been drinking, which of the following can sober them up?", opts: ["fresh air", "drinking strong black coffee", "time", "a cold shower"], ans: 2 },
+            { id: 44, cat: "Alcohol & DUI", q: "The best way to reduce your chances of having an alcohol related accident is to:", opts: ["reduce your drinking", "have a meal before drinking", "not drive at all after drinking", "know your own limits"], ans: 2 },
+            { id: 45, cat: "Alcohol & DUI", q: "If you are under 21 and drive with as little as 0.01% blood alcohol concentration, you are subject to:", opts: ["30 to 90 day driver license suspension", "15 to 30 days community service", "participation in an alcohol education highway safety program", "all of the above"], ans: 3 },
+            { id: 46, cat: "Alcohol & DUI", q: "Which convictions will result in an Insurance Surcharge?", opts: ["Operating Under the Influence of Liquor/Drugs only", "OUI/Drugs and Refusal to Take a Breathalyzer Test only", "Refusal to Take a Breathalyzer Test only", "All of the above"], ans: 3 },
+            { id: 47, cat: "Alcohol & DUI", q: "A motorist will be subject to the following for a 3rd conviction of Operation Under the Influence of Liquor/Drugs:", opts: ["Installation of interlock device OR suspension of vehicle registrations", "Installation of interlock device AND suspension of vehicle registrations", "Suspension of driving privilege", "A and C"], ans: 2 },
+            { id: 48, cat: "Alcohol & DUI", q: "If a person gets drunk in your home and has a motor vehicle accident after leaving, you could:", opts: ["be charged with a crime", "not be held responsible", "become involved in a lawsuit", "none of the above"], ans: 2 },
+            { id: 49, cat: "Alcohol & DUI", q: "Implied Consent Law means:", opts: ["you must have liability insurance", "you sign an agreement to give blood", "permission for another to move your car in emergencies", "when you drive, you automatically agree to take a breath test following an arrest for suspected DUI"], ans: 3 },
+
+            // ─── GDL & PERMITS ───
+            { id: 50, cat: "GDL & Permits", q: "Who is required by the GDL law to wear a seat belt in the vehicle?", opts: ["The driver and all passengers", "The driver and front seat passenger", "The driver and supervising driver", "The driver only"], ans: 0 },
+            { id: 51, cat: "GDL & Permits", q: "The holder of a validated GDL Special Learner's permit must not drive between the hours of:", opts: ["12:01 AM and 5:00 AM", "11:01 PM and 5:00 AM", "11:01 PM and 6:00 AM", "No restrictions apply"], ans: 1 },
+            { id: 52, cat: "GDL & Permits", q: "The driving hours of a GDL Examination Permit or Provisional License (under 21 years of age) are restricted to:", opts: ["5:01 AM to 11:00 PM", "5:01 AM to midnight", "6:01 AM to midnight", "No restrictions apply"], ans: 1 },
+            { id: 53, cat: "GDL & Permits", q: "The holder of a validated GDL permit (21 years of age or older) is restricted to what driving hours?", opts: ["6:01 AM to midnight", "No restrictions apply", "5:01 AM to midnight", "5:01 AM to 11:00 PM"], ans: 1 },
+            { id: 54, cat: "GDL & Permits", q: "How many passengers may accompany the holder of a validated GDL Special Learners Permit?", opts: ["0", "Any passengers from their shared residence plus 1 additional person", "2", "None of the above"], ans: 1 },
+            { id: 55, cat: "GDL & Permits", q: "The holder of a Provisional Driver License, under 21, is permitted to have how many non-household members in the car?", opts: ["0", "1", "2", "3 or more"], ans: 1 },
+            { id: 56, cat: "GDL & Permits", q: "The holder of a validated GDL Student Learner's Permit must meet which requirements to obtain a Provisional License:", opts: ["Pass road test", "Attain 17 years of age", "6 month minimum of supervised driving", "All of the above (A, B, and C)"], ans: 3 },
+            { id: 57, cat: "GDL & Permits", q: "The holder of a Provisional License (under 21) may drive unsupervised when:", opts: ["6 months of supervised driving", "Pass a road test", "Pass a road test after 6 months of supervised driving, excluding any suspensions or postponements", "Pass a road test after 6 months of supervised driving"], ans: 2 },
+            { id: 58, cat: "GDL & Permits", q: "A provisional driver is provisional for how long?", opts: ["4 years", "1 year", "6 months", "3 months"], ans: 1 },
+            { id: 59, cat: "GDL & Permits", q: "A supervising driver for the holder of a validated GDL Permit must:", opts: ["Be 21 years or older only", "Be a NJ licensed driver only", "Be licensed for a minimum of 3 years only", "Meet all of the above requirements"], ans: 3 },
+            { id: 60, cat: "GDL & Permits", q: "The holder of a validated GDL Examination Permit (21 years of age or older) is required to drive with supervision for a:", opts: ["Minimum of 3 months", "No supervision is required", "Minimum of 9 months", "Minimum of 6 months"], ans: 0 },
+            { id: 61, cat: "GDL & Permits", q: "The holder of a Provisional Driver License is not permitted use of which while driving?", opts: ["Hand held electronic devices", "Hand held video game", "Cell phones", "All of the above"], ans: 3 },
+            { id: 62, cat: "GDL & Permits", q: "How much is the fine for violation of any of the conditions of the GDL Permits or Provisional License?", opts: ["No fine", "$500.00", "$100.00", "$250.00"], ans: 2 },
+            { id: 63, cat: "GDL & Permits", q: "Under GDL Law, a person is required to attend a remedial training class for:", opts: ["Accumulation of 4 or more points", "Accumulation of 2 or more points", "Conviction of a DUI", "Accumulation of 4+ points AND conviction of a DUI"], ans: 3 },
+            { id: 64, cat: "GDL & Permits", q: "At what age is the holder of a GDL Special Learner's Permit eligible to obtain a basic driver license?", opts: ["17, with passing the road test", "18", "18, with completion of Provisional requirements", "17, with one year of supervised driving and passing the road test"], ans: 2 },
+            { id: 65, cat: "GDL & Permits", q: "A holder of a student permit must have which of the following with them while driving?", opts: ["Adult supervising driver in the front seat", "Their student permit", "Registration and insurance ID card", "All of the above"], ans: 3 },
+            { id: 66, cat: "GDL & Permits", q: "A provisional driver, during daylight hours when raining, must have:", opts: ["Wipers on", "Headlights on", "Both wipers and headlights on", "Defrosters only"], ans: 2 },
+            { id: 67, cat: "GDL & Permits", q: "If a student driver commits a traffic offense, responsibility will be with:", opts: ["neither student nor instructor", "only the student", "only the instructor", "both student and instructor"], ans: 3 },
+
+            // ─── VEHICLE REQUIREMENTS & LAWS ───
+            { id: 68, cat: "Vehicle Requirements & Laws", q: "Every vehicle registered in New Jersey must be insured for:", opts: ["theft", "fire damage", "liability", "collision"], ans: 2 },
+            { id: 69, cat: "Vehicle Requirements & Laws", q: "NJ law allows up to 3 points to be subtracted from your driving record if you have no moving traffic violation:", opts: ["for 2 years", "for 6 months", "for 1 year", "for 18 months"], ans: 2 },
+            { id: 70, cat: "Vehicle Requirements & Laws", q: "Any change of address must be reported to the Motor Vehicle Commission within what time period?", opts: ["1 week", "6 weeks", "2 months", "2 weeks"], ans: 0 },
+            { id: 71, cat: "Vehicle Requirements & Laws", q: "When you move into New Jersey from another state, you must have your vehicle inspected within:", opts: ["90 days after registering it", "2 months after registering it", "6 months after registering it", "14 days after registering it"], ans: 3 },
+            { id: 72, cat: "Vehicle Requirements & Laws", q: "In New Jersey, studded snow tires can be legally used between:", opts: ["April 1st and December 15th", "September 30th and May 30th", "November 15th and April 1st", "October 15th and March 15th"], ans: 2 },
+            { id: 73, cat: "Vehicle Requirements & Laws", q: "Altering a driver's license, or showing an altered driver's license, may result in:", opts: ["a fine of up to $1,000 only", "up to 6 months imprisonment only", "loss of your driving privilege only", "all of the above"], ans: 3 },
+            { id: 74, cat: "Vehicle Requirements & Laws", q: "Getting a drivers license illegally may result in:", opts: ["imprisonment of 6 months", "a fine of $200 to $500 and/or imprisonment of 30-90 days", "a court trial", "a fine of $25 to $100"], ans: 1 },
+            { id: 75, cat: "Vehicle Requirements & Laws", q: "New Jersey motorists may not use a hand-held wireless telephone while driving except for:", opts: ["Fire", "Traffic accidents", "Medical emergency", "All of the above"], ans: 3 },
+            { id: 76, cat: "Vehicle Requirements & Laws", q: "A person may operate a Moped with:", opts: ["a valid basic license", "a valid motorcycle license", "a valid moped license", "any of the above"], ans: 3 },
+            { id: 77, cat: "Vehicle Requirements & Laws", q: "If you sell your car (and do not buy another) what should you do with the license plates?", opts: ["give them to a friend to use", "keep them as a souvenir", "turn them into a Motor Vehicle inspection facility", "throw them away"], ans: 2 },
+            { id: 78, cat: "Vehicle Requirements & Laws", q: "When your license is returned after suspension for points, you will be on probation for:", opts: ["two years", "one year", "6 months", "9 months"], ans: 1 },
+            { id: 79, cat: "Vehicle Requirements & Laws", q: "At the time of your Road Test, you must present:", opts: ["a valid vehicle registration", "a valid examination permit", "a valid insurance ID card", "all of the above"], ans: 3 },
+            { id: 80, cat: "Vehicle Requirements & Laws", q: "New Jersey law requires that a child must be seated in a child restraint device while riding in a car if:", opts: ["the child is under 5 years of age and riding in the front seat", "the child is under 18 months and riding in the front seat", "the child is under 18 months and riding in the back seat", "all of the above"], ans: 3 },
+
+            // ─── SAFE DRIVING TECHNIQUES ───
+            { id: 81, cat: "Safe Driving Techniques", q: "The best way to take a curve is:", opts: ["slow down before entering the curve", "speed up while in the curve", "lean in the direction of the curve", "slow down after entering the curve"], ans: 0 },
+            { id: 82, cat: "Safe Driving Techniques", q: "When driving around a curve, your vehicle may tend to:", opts: ["keep going straight", "slow down", "follow the curve", "speed up"], ans: 0 },
+            { id: 83, cat: "Safe Driving Techniques", q: "To regain control while in a skid, you should:", opts: ["keep a tight grip on the steering wheel", "turn in the same direction the back of the car is skidding", "turn in the opposite direction the back of the car is skidding", "make a fast turn in the direction of the skid and lock the brakes"], ans: 1 },
+            { id: 84, cat: "Safe Driving Techniques", q: "If you go into a skid you should:", opts: ["straighten your wheels", "make a fast turn", "apply your brakes", "take your foot off the gas pedal"], ans: 3 },
+            { id: 85, cat: "Safe Driving Techniques", q: "Road surfaces are most slippery:", opts: ["during very hot, humid weather", "during the first few minutes of a rainfall", "after a very heavy rainfall", "during very cold, dry weather"], ans: 1 },
+            { id: 86, cat: "Safe Driving Techniques", q: "Hydroplaning occurs when tires lose traction on a wet road; when this happens, you should:", opts: ["push the brake pedal down hard", "increase speed", "change lanes", "slow down"], ans: 3 },
+            { id: 87, cat: "Safe Driving Techniques", q: "If you have a flat tire or blowout you should:", opts: ["grip the wheel firmly", "let up on the gas pedal", "let car coast to a stop", "all of the above"], ans: 3 },
+            { id: 88, cat: "Safe Driving Techniques", q: "If you have a tire blowout:", opts: ["apply your brakes", "continue at regular speed until it is safe to slow down", "slow down gradually", "turn off the road quickly"], ans: 2 },
+            { id: 89, cat: "Safe Driving Techniques", q: "High beam lights are used for:", opts: ["city streets without lamps", "signaling emergencies", "foggy weather", "open country driving"], ans: 3 },
+            { id: 90, cat: "Safe Driving Techniques", q: "Dim your lights to low beam when:", opts: ["a car is approaching you or when you are behind another car", "parking on an unlit highway", "entering a curve", "driving on dark roads"], ans: 0 },
+            { id: 91, cat: "Safe Driving Techniques", q: "To avoid highway hypnosis when driving on an expressway, it is a good practice to:", opts: ["look straight ahead only", "spend as much time at mirrors as looking forward", "rest your eyes by slowly blinking", "avoid looking at any one thing for more than a few seconds"], ans: 3 },
+            { id: 92, cat: "Safe Driving Techniques", q: "In city driving, a good habit is to:", opts: ["use the 2 second rule", "reduce speed and use horn", "look 12 seconds ahead", "practice good judgment"], ans: 2 },
+            { id: 93, cat: "Safe Driving Techniques", q: "In city driving you should:", opts: ["drive more slowly", "watch for pedestrians", "look at least 12 seconds ahead", "all of the above"], ans: 3 },
+            { id: 94, cat: "Safe Driving Techniques", q: "If your wheels drift onto the dirt shoulder of the road, you should:", opts: ["drive along the shoulder until you get to an acceleration lane", "drive along the shoulder until you match traffic speed", "move slowly along shoulder and wave traffic around you", "slow down, turn back onto the pavement slowly"], ans: 3 },
+            { id: 95, cat: "Safe Driving Techniques", q: "If you miss your exit on an expressway you should:", opts: ["go on to the next exit", "slow down and stop", "turn around and go back", "pull off the road and back up the shoulder"], ans: 0 },
+            { id: 96, cat: "Safe Driving Techniques", q: "Signals should be used:", opts: ["when changing lanes", "when turning", "when slowing down", "all of the above"], ans: 3 },
+            { id: 97, cat: "Safe Driving Techniques", q: "The best way to 'talk' to other drivers on the road is to:", opts: ["be courteous and wave", "use your horn and lights", "roll down your window and yell", "all of the above"], ans: 1 },
+            { id: 98, cat: "Safe Driving Techniques", q: "Emotions can have a great effect on your driving; if you are angry or excited you should:", opts: ["give yourself time to cool off", "blow your horn to warn other drivers", "drive with your radio on", "none of the above"], ans: 0 },
+            { id: 99, cat: "Safe Driving Techniques", q: "The meaning of a hand-signal when a driver's hand and arm are UPWARD is:", opts: ["U-Turn", "Slow-Stop", "Left-Turn", "Right-Turn"], ans: 3 },
+            { id: 100, cat: "Safe Driving Techniques", q: "The meaning of a hand signal when a driver's hand and arm are DOWNWARD is:", opts: ["Right-turn", "U-turn", "Left-turn", "Slow or stop"], ans: 3 },
+            { id: 101, cat: "Safe Driving Techniques", q: "A deceleration lane is:", opts: ["the passing lane", "an extra lane at a highway exit", "for slow drivers only", "for fast drivers only"], ans: 1 },
+
+            // ─── SHARING ROAD WITH LARGE VEHICLES ───
+            { id: 102, cat: "Sharing Road (Large Vehicles)", q: "To safely share the road with large trucks and buses, you must know:", opts: ["The impact trucks have on the environment", "The horsepower rating of your vehicle", "Limitations regarding visibility, stopping distances, and maneuverability", "The history of the trucking industry"], ans: 2 },
+            { id: 103, cat: "Sharing Road (Large Vehicles)", q: "If the driver of a large truck or bus cannot see you in his rearview mirrors, you are:", opts: ["driving a compact car", "driving too slowly", "uninteresting to him", "in the truck's no-zone or blind spot"], ans: 3 },
+            { id: 104, cat: "Sharing Road (Large Vehicles)", q: "When sharing the road with large trucks or buses, you should:", opts: ["Give more roadway to a truck making a wide turn", "Leave more space when stopping behind a truck or bus", "Maintain a consistent speed when passing", "All of the above"], ans: 3 },
+            { id: 105, cat: "Sharing Road (Large Vehicles)", q: "If you approach an intersection and a large truck is stopped for the traffic light, you should:", opts: ["Stop as close to the rear of the truck as possible", "Go around the truck on the right because he will start slower", "Blow your horn so the driver will know you are there", "Stop with enough distance so you won't be in a blind spot and can see the driver in his mirror"], ans: 3 },
+            { id: 106, cat: "Sharing Road (Large Vehicles)", q: "In adverse weather conditions, a truck takes longer to stop. This can be as much as:", opts: ["100% more", "50% more", "25% more", "70% more"], ans: 2 },
+            { id: 107, cat: "Sharing Road (Large Vehicles)", q: "If a vehicle is passing you, you should:", opts: ["slow down to make it easier for the driver to complete the pass", "flash your lights and sound your horn", "continue at the same speed", "speed up so he will not complete the pass"], ans: 0 },
+            { id: 108, cat: "Sharing Road (Large Vehicles)", q: "When passing a large truck or bus, it is important to remember:", opts: ["The name of the owner or business on the side of the truck", "There are several no-zones (blind spots) in which the driver cannot see you", "What the 'two-second' rule is", "All of the above"], ans: 1 },
+
+            // ─── EMERGENCY & SPECIAL SITUATIONS ───
+            { id: 109, cat: "Emergency Situations", q: "In the event of a crash or sudden stop, use of seat belts may:", opts: ["keep you from being thrown from the car", "keep you from hitting the windshield or dashboard", "keep you from sliding off the seat and losing control", "all of the above"], ans: 3 },
+            { id: 110, cat: "Emergency Situations", q: "When approaching a railroad crossing with flashing lights you must:", opts: ["stop at the crossing", "slow down and look both ways", "slow down, blow your horn and proceed with caution", "all of the above"], ans: 0 },
+            { id: 111, cat: "Emergency Situations", q: "Police cars, fire trucks, and ambulances use sirens and red or blue flashing lights. When you see or hear them, you must:", opts: ["speed up and stay at least 100 feet ahead", "slow up and let them pass you", "pull over to the extreme right of the roadway and stop", "follow them and offer assistance"], ans: 2 },
+            { id: 112, cat: "Emergency Situations", q: "You can reduce your chances of being involved in an accident by knowing and using the standard accident prevention formula:", opts: ["be alert", "be prepared", "act in time", "all of the above"], ans: 3 },
+            { id: 113, cat: "Emergency Situations", q: "On a two-lane road (not near a school), when a school bus is stopped and its red lights are flashing:", opts: ["you must stop", "you may pass the bus from either direction", "you may pass the bus at a speed of 10 m.p.h. or less", "you may pass the bus with caution"], ans: 0 },
+            { id: 114, cat: "Emergency Situations", q: "You cannot take your road test in a vehicle with obstructions between the driver and the examiner because:", opts: ["examiner cannot reach the brakes", "obstruction is illegal", "console takes up too much space", "examiner cannot observe your feet"], ans: 0 },
+
+            // ─── ROAD SIGNS (FROM MANUAL) ───
+            { id: 115, cat: "Road Signs", q: "What shape and color is a WARNING sign?", opts: ["White vertical rectangle", "Orange diamond", "Yellow diamond with black symbol", "Red octagon"], ans: 2 },
+            { id: 116, cat: "Road Signs", q: "What shape and color is a STOP sign?", opts: ["White octagon", "Red octagon with white wording", "Red triangle", "Yellow diamond"], ans: 1 },
+            { id: 117, cat: "Road Signs", q: "What shape and color is a YIELD sign?", opts: ["Yellow pentagon", "Red triangle (inverted) with white and red border", "Orange diamond", "White rectangle"], ans: 1 },
+            { id: 118, cat: "Road Signs", q: "A REGULATORY sign (like a speed limit sign) is typically:", opts: ["Yellow diamond", "Orange diamond", "White vertical rectangle with black wording", "Brown rectangle"], ans: 2 },
+            { id: 119, cat: "Road Signs", q: "Signs that guide motorists to destinations by identifying routes are called:", opts: ["Warning signs", "Regulatory signs", "Guidance signs", "Construction signs"], ans: 2 },
+            { id: 120, cat: "Road Signs", q: "Motorist service signs (gas, food, lodging) have white letters on a:", opts: ["Green background", "Brown background", "Blue background", "Orange background"], ans: 2 },
+            { id: 121, cat: "Road Signs", q: "Brown rectangular signs provide information about:", opts: ["Construction zones", "Speed limits", "Public recreation areas and scenic guidance", "Motorist services"], ans: 2 },
+            { id: 122, cat: "Road Signs", q: "Orange diamond-shaped signs indicate:", opts: ["School zones", "Construction and maintenance warning", "Railroad crossings", "No passing zones"], ans: 1 },
+            { id: 123, cat: "Road Signs", q: "A yellow PENTAGON-shaped sign indicates:", opts: ["Railroad crossing", "No passing zone", "School zone", "Construction zone"], ans: 2 },
+            { id: 124, cat: "Road Signs", q: "A yellow PENNANT-shaped sign means:", opts: ["School zone ahead", "Railroad crossing ahead", "No passing zone", "Slow moving vehicle"], ans: 2 },
+            { id: 125, cat: "Road Signs", q: "A railroad crossing ADVANCE WARNING sign is:", opts: ["White X-shaped", "Yellow round", "Red octagon", "Orange diamond"], ans: 1 },
+            { id: 126, cat: "Road Signs", q: "A fluorescent orange TRIANGULAR sign on the back of a slow-moving vehicle (like farm equipment) means:", opts: ["School bus ahead", "Work zone ahead", "The vehicle moves slower than normal traffic", "Detour ahead"], ans: 2 },
+            { id: 127, cat: "Road Signs", q: "When a traffic signal is not illuminated because of a power failure or malfunction, it should be treated as:", opts: ["A yield sign — slow and proceed", "A green light — proceed normally", "A 4-way stop sign", "A warning sign — proceed with caution"], ans: 2 },
+            { id: 128, cat: "Road Signs", q: "What does a white diamond painted on the pavement indicate?", opts: ["Pedestrian crosswalk", "HOV (high occupancy vehicle) lane", "No passing zone", "Railroad crossing ahead"], ans: 1 },
+            { id: 129, cat: "Road Signs", q: "A solid yellow line on YOUR side of the centerline means:", opts: ["Passing is permitted when safe", "Do not pass", "Pass only if road is clear", "You are in a school zone"], ans: 1 },
+            { id: 130, cat: "Road Signs", q: "A dashed yellow line on YOUR side of the centerline means:", opts: ["Do not pass", "Passing is not permitted from either side", "Passing is permitted when safe", "Construction zone ahead"], ans: 2 },
+            { id: 131, cat: "Road Signs", q: "The pedestrian signal showing an ORANGE raised-palm symbol means:", opts: ["Pedestrians may cross now", "Pedestrians must not enter the roadway", "Walk with caution", "Signal for cyclists only"], ans: 1 },
+            { id: 132, cat: "Road Signs", q: "The pedestrian signal showing a WHITE pedestrian silhouette means:", opts: ["Do not walk", "Walk signal — pedestrians may cross in the direction of the signal", "Crossing is dangerous", "Countdown only, not a walk signal"], ans: 1 },
+
+            // ─── SPEED LIMITS (FROM MANUAL) ───
+            { id: 133, cat: "Speed & Distance", q: "The speed limit on non-posted rural roadways in New Jersey is:", opts: ["35 mph", "45 mph", "50 mph", "55 mph"], ans: 2 },
+            { id: 134, cat: "Speed & Distance", q: "The speed limit in suburban business and residential districts (unless posted) is:", opts: ["25 mph", "35 mph", "45 mph", "50 mph"], ans: 1 },
+            { id: 135, cat: "Speed & Distance", q: "The maximum speed limit on certain NJ interstate highways (when posted) is:", opts: ["55 mph", "60 mph", "65 mph", "70 mph"], ans: 2 },
+            { id: 136, cat: "Speed & Distance", q: "Motorists pay DOUBLE fines for exceeding the 65 mph limit by how much?", opts: ["5 mph or more", "10 mph or more", "15 mph or more", "20 mph or more"], ans: 1 },
+            { id: 137, cat: "Speed & Distance", q: "In a Safe Corridor zone, what happens to traffic fines for violations?", opts: ["They are tripled", "They are increased by 50%", "They are doubled", "There is a mandatory court appearance"], ans: 2 },
+            { id: 138, cat: "Speed & Distance", q: "In a construction/work zone in NJ, traffic fines are:", opts: ["The same as elsewhere", "Increased by 50%", "Doubled", "Tripled"], ans: 2 },
+            { id: 139, cat: "Speed & Distance", q: "At 60 mph, approximately how many feet does a vehicle travel per second?", opts: ["44 feet", "66 feet", "88 feet", "110 feet"], ans: 2 },
+            { id: 140, cat: "Speed & Distance", q: "What is the total stopping distance (reaction + braking) at 60 mph?", opts: ["167 feet", "247 feet", "343 feet", "453 feet"], ans: 2 },
+
+            // ─── POINTS SYSTEM ───
+            { id: 141, cat: "Points System", q: "How many points are added for improper passing (on the right or off roadway)?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 2 },
+            { id: 142, cat: "Points System", q: "How many points are added for reckless driving?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 3 },
+            { id: 143, cat: "Points System", q: "How many points are added for tailgating?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 3 },
+            { id: 144, cat: "Points System", q: "How many points are added for improper passing of a school bus?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 3 },
+            { id: 145, cat: "Points System", q: "How many points are added for exceeding the speed limit by 15–29 mph?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 2 },
+            { id: 146, cat: "Points System", q: "How many points are added for exceeding the speed limit by 30 mph or more?", opts: ["2 points", "4 points", "5 points", "8 points"], ans: 2 },
+            { id: 147, cat: "Points System", q: "How many points are added for racing on a highway?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 3 },
+            { id: 148, cat: "Points System", q: "How many points are added for careless driving?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 0 },
+            { id: 149, cat: "Points System", q: "How many points are added for leaving the scene of a crash involving PERSONAL INJURY?", opts: ["2 points", "4 points", "5 points", "8 points"], ans: 3 },
+            { id: 150, cat: "Points System", q: "Up to how many points can be subtracted from your record each year without a violation?", opts: ["1 point", "2 points", "3 points", "5 points"], ans: 2 },
+            { id: 151, cat: "Points System", q: "How many points are added for failure to observe traffic signals?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 0 },
+            { id: 152, cat: "Points System", q: "How many points are added for an improper turn at a traffic light?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 1 },
+            { id: 153, cat: "Points System", q: "How many points are added for passing on the wrong side of a vehicle traveling in the opposite direction?", opts: ["2 points", "3 points", "4 points", "5 points"], ans: 3 },
+
+            // ─── PEDESTRIANS & SHARING THE ROAD ───
+            { id: 154, cat: "Pedestrians & Cyclists", q: "In most cases, pedestrians have the right-of-way:", opts: ["Only at marked crosswalks", "Only at traffic signals", "At all intersections, even unmarked crosswalks", "Only in school zones"], ans: 2 },
+            { id: 155, cat: "Pedestrians & Cyclists", q: "You must STOP and yield when you see a person with a white or metallic cane or a blind person with a guide dog because:", opts: ["It is courteous", "NJ law requires it — they always have right-of-way", "Only required at signalized intersections", "Only if they are in the crosswalk"], ans: 1 },
+            { id: 156, cat: "Pedestrians & Cyclists", q: "Under NJ law, bicyclists, skateboarders, and inline skaters have:", opts: ["Fewer rights than motor vehicles", "The same rights and responsibilities as motor vehicles", "More rights than motor vehicles in bike lanes", "No legal status on public roads"], ans: 1 },
+            { id: 157, cat: "Pedestrians & Cyclists", q: "When turning RIGHT at an intersection, you must yield to bicyclists and inline skaters who are:", opts: ["Only in a marked bike lane", "Moving through the intersection", "Behind you", "Stopped at the curb"], ans: 1 },
+            { id: 158, cat: "Pedestrians & Cyclists", q: "NJ's Safe Passing Law requires drivers passing vulnerable road users (cyclists, skaters) to:", opts: ["Honk to warn them", "Slow down and give plenty of space, moving over a lane if available", "Maintain normal speed to avoid disrupting traffic", "Pass on the left only"], ans: 1 },
+            { id: 159, cat: "Pedestrians & Cyclists", q: "You must NEVER pass a vehicle that has stopped:", opts: ["At a green light", "At a stop sign", "At a crosswalk for a pedestrian", "In a parking zone"], ans: 2 },
+            { id: 160, cat: "Pedestrians & Cyclists", q: "State law requires all non-emergency vehicles to yield to buses that are:", opts: ["Stopped at a red light", "Re-entering traffic after dropping off or picking up passengers", "Making a left turn", "Traveling in the right lane"], ans: 1 },
+
+            // ─── INTERSECTIONS & SPECIAL SITUATIONS ───
+            { id: 161, cat: "Intersections & Turning", q: "At an uncontrolled intersection, if two vehicles arrive at the same time, who must yield?", opts: ["The vehicle traveling faster", "The vehicle on the left must yield to the vehicle on the right", "The vehicle on the right must yield to the vehicle on the left", "Both vehicles must stop completely"], ans: 1 },
+            { id: 162, cat: "Intersections & Turning", q: "Driving through private property to avoid a traffic signal or stop sign is:", opts: ["Allowed if no sign prohibits it", "A motor vehicle violation", "Only prohibited in school zones", "Allowed during off-peak hours"], ans: 1 },
+            { id: 163, cat: "Intersections & Turning", q: "You must stop at least how many feet from a railroad crossing when gates are lowering or red lights are flashing?", opts: ["10 feet", "15 feet", "25 feet", "50 feet"], ans: 1 },
+            { id: 164, cat: "Intersections & Turning", q: "When must you stop for a school bus, regardless of direction, on a two-lane road?", opts: ["Only if traveling behind the bus", "When red lights are flashing — stop at least 25 feet away", "Only if children are visible", "Only in school zones"], ans: 1 },
+            { id: 165, cat: "Intersections & Turning", q: "On a DUAL highway (divided by a safety island or raised median), when a school bus stops you must:", opts: ["Stop completely", "Slow to 10 mph on the other side of the median", "Proceed normally — the median protects you", "Stop only if you are behind the bus"], ans: 1 },
+            { id: 166, cat: "Intersections & Turning", q: "When entering a highway via an acceleration lane, you must:", opts: ["Stop and wait for a gap", "Yield to traffic already on the main road and match their speed", "Proceed at whatever speed traffic allows", "Use the right shoulder if the lane is short"], ans: 1 },
+            { id: 167, cat: "Intersections & Turning", q: "In a traffic circle, if no signs indicate right-of-way, the basic rule is:", opts: ["Vehicles entering have the right-of-way", "The vehicle to the left yields to the vehicle from the right", "The vehicle to the right yields to the vehicle from the left", "Larger vehicles have the right-of-way"], ans: 1 },
+            { id: 168, cat: "Intersections & Turning", q: "You must NOT pass another vehicle:", opts: ["On a multi-lane highway", "When the vehicle ahead is turning left", "At a street crossing or intersection", "When the vehicle ahead is going the speed limit"], ans: 2 },
+            { id: 169, cat: "Intersections & Turning", q: "The hand signal for a LEFT TURN is:", opts: ["Hand and arm downward", "Hand and arm upward", "Hand and arm straight out to the left", "Hand and arm straight out to the right"], ans: 2 },
+
+            // ─── VEHICLE REQUIREMENTS & LAWS (MANUAL) ───
+            { id: 170, cat: "Vehicle Requirements & Laws", q: "NJ law requires a motorist to remove snow or ice from a vehicle before driving. The fine for failing to do so (if no injury or damage occurs) is:", opts: ["$0 — only a warning", "$25 to $75", "$200 to $500", "$1,000"], ans: 1 },
+            { id: 171, cat: "Vehicle Requirements & Laws", q: "If dislodged snow or ice from your vehicle causes INJURY or PROPERTY DAMAGE, the fine can be up to:", opts: ["$75", "$500", "$1,500", "$5,000"], ans: 2 },
+            { id: 172, cat: "Vehicle Requirements & Laws", q: "NJ law restricts vehicle idling to a maximum of:", opts: ["1 minute", "2 minutes", "3 minutes", "5 minutes"], ans: 2 },
+            { id: 173, cat: "Vehicle Requirements & Laws", q: "The fine for idling a vehicle more than the legal limit is:", opts: ["$50 to $100 per violation", "$100 to $500 per violation", "$250 to $1,000 per violation", "$500 to $2,000 per violation"], ans: 2 },
+            { id: 174, cat: "Vehicle Requirements & Laws", q: "A motorist who moves to NJ with a valid out-of-state license must apply for a NJ license within:", opts: ["30 days", "60 days", "90 days", "6 months"], ans: 1 },
+            { id: 175, cat: "Vehicle Requirements & Laws", q: "A motorist who legally changes their name must report the change to the MVC within:", opts: ["1 week", "2 weeks", "30 days", "60 days"], ans: 1 },
+            { id: 176, cat: "Vehicle Requirements & Laws", q: "It is illegal for a vehicle to be parked more than how many inches from the curb?", opts: ["3 inches", "6 inches", "12 inches", "18 inches"], ans: 1 },
+            { id: 177, cat: "Vehicle Requirements & Laws", q: "The fine for a FIRST offense of using a hand-held cell phone while driving is:", opts: ["$50–$100", "$100–$150", "$200–$400", "$400–$600"], ans: 2 },
+            { id: 178, cat: "Vehicle Requirements & Laws", q: "Cell phone violations result in 3 penalty points starting from which offense?", opts: ["First offense", "Second offense", "Third offense within 10 years of second", "Any offense"], ans: 2 },
+            { id: 179, cat: "Vehicle Requirements & Laws", q: "The proper hand position on a steering wheel for normal driving is:", opts: ["10 and 2 o'clock", "9 and 3 o'clock", "8 and 4 o'clock", "7 and 5 o'clock"], ans: 1 },
+            { id: 180, cat: "Vehicle Requirements & Laws", q: "Maggie's Law makes it illegal to:", opts: ["Text while driving", "Drive while fatigued (knowingly driving impaired by lack of sleep)", "Drive without a seatbelt", "Use fog lights on clear days"], ans: 1 },
+            { id: 181, cat: "Vehicle Requirements & Laws", q: "Under NJ law, tinting is prohibited on:", opts: ["Rear windows", "Side rear windows", "Windshields and front side windows", "All windows"], ans: 2 },
+            { id: 182, cat: "Vehicle Requirements & Laws", q: "A motorist with a valid out-of-country license may drive in NJ with that license for up to:", opts: ["30 days", "60 days", "6 months", "1 year"], ans: 3 },
+            { id: 183, cat: "Vehicle Requirements & Laws", q: "Drivers under age 21 with a GDL permit or probationary license must display reflective GDL decals:", opts: ["Only on the rear license plate", "Only on the front license plate", "On both the front and rear license plates", "On the windshield"], ans: 2 },
+
+            // ─── DUI PENALTIES (DETAILED FROM MANUAL) ───
+            { id: 184, cat: "Alcohol & DUI", q: "The risk of causing a motor vehicle crash is 25 times greater at a BAC of:", opts: [".08%", ".10%", ".12%", ".15%"], ans: 3 },
+            { id: 185, cat: "Alcohol & DUI", q: "For a FIRST DUI offense with BAC 0.08%–0.10%, the fine is:", opts: ["$100–$200", "$250–$400", "$300–$500", "$500–$1,000"], ans: 1 },
+            { id: 186, cat: "Alcohol & DUI", q: "For a FIRST DUI offense, imprisonment can be up to:", opts: ["15 days", "30 days", "60 days", "90 days"], ans: 1 },
+            { id: 187, cat: "Alcohol & DUI", q: "For a SECOND DUI offense (within 10 years), the license suspension is:", opts: ["3 months–1 year", "1–2 years", "2 years", "10 years"], ans: 2 },
+            { id: 188, cat: "Alcohol & DUI", q: "For a THIRD DUI offense (prior to 12/1/19, within 10 years of second), the license suspension is:", opts: ["2 years", "5 years", "10 years", "Permanent"], ans: 2 },
+            { id: 189, cat: "Alcohol & DUI", q: "BAC is determined by four factors: quantity of alcohol, body weight, how quickly drinks are consumed, and:", opts: ["Your age", "Food eaten", "Your height", "How tired you are"], ans: 1 },
+            { id: 190, cat: "Alcohol & DUI", q: "If a driver under 21 buys or drinks alcohol in a licensed establishment, the fine is:", opts: ["$200", "$500", "$1,000", "$2,000"], ans: 1 },
+
+            // ─── SAFE DRIVING TECHNIQUES (MANUAL) ───
+            { id: 191, cat: "Safe Driving Techniques", q: "When a vehicle's ABS (anti-lock braking system) is active, you should:", opts: ["Pump the brakes rapidly", "Maintain steady pressure on the brake — do NOT pump", "Release the brake immediately", "Steer sharply to the side"], ans: 1 },
+            { id: 192, cat: "Safe Driving Techniques", q: "Never turn the ignition to the LOCK position while the vehicle is in motion because:", opts: ["It damages the engine", "The steering will lock and you will lose control", "It drains the battery", "It disables the ABS"], ans: 1 },
+            { id: 193, cat: "Safe Driving Techniques", q: "Carbon monoxide (CO) in a vehicle is dangerous because it is:", opts: ["Bright yellow and visible", "Colorless and odorless", "Visible as dark smoke", "Detectable by smell"], ans: 1 },
+            { id: 194, cat: "Safe Driving Techniques", q: "If you suspect someone is suffering from carbon monoxide poisoning in a vehicle, you should:", opts: ["Open the windows and keep driving", "Turn off the engine, exit the vehicle, get the victim fresh air, and call 911", "Accelerate to increase ventilation", "Turn on the heater to warm the victim"], ans: 1 },
+            { id: 195, cat: "Safe Driving Techniques", q: "When your vehicle becomes disabled on a highway, you should:", opts: ["Stand next to your vehicle and wave for help", "Pull onto the shoulder, turn on hazard lights, raise the hood, and stay in the vehicle", "Walk to the nearest exit for help", "Move to the center lane so you are more visible"], ans: 1 },
+            { id: 196, cat: "Safe Driving Techniques", q: "The Move Over Law requires motorists approaching certain stationary vehicles to:", opts: ["Speed up to pass quickly", "Slow down and move over a lane if possible", "Honk to warn emergency workers", "Maintain speed but stay alert"], ans: 1 },
+            { id: 197, cat: "Safe Driving Techniques", q: "When reversing in a straight line, a motorist should:", opts: ["Look only in the rearview mirror", "Turn head and body to the right to look through the rear window", "Use only backup cameras", "Keep facing forward and use mirrors only"], ans: 1 },
+            { id: 198, cat: "Safe Driving Techniques", q: "During a 3-point (K) turn, you should start from:", opts: ["The center of the road", "The left edge of the road", "The right edge of the road", "The left lane"], ans: 2 },
+            { id: 199, cat: "Safe Driving Techniques", q: "Fog lights may be used:", opts: ["Instead of headlights at night", "With low-beam headlights during foggy conditions", "Only on highways", "As a substitute for high beams"], ans: 1 },
+            { id: 200, cat: "Safe Driving Techniques", q: "A motorist's typical reaction time under most traffic conditions is:", opts: ["1/4 second", "1/2 second", "3/4 second", "1 second"], ans: 2 },
+
+            // ─── MISSING TOPICS FROM GAP ANALYSIS ───
+
+            // GDL 50 hours / 10 at night
+            { id: 201, cat: "GDL & Permits", q: "Before a road test, GDL permit holders under 21 must complete a minimum of how many supervised practice driving hours?", opts: ["25 hours", "50 hours", "75 hours", "100 hours"], ans: 1 },
+            { id: 202, cat: "GDL & Permits", q: "Of the required 50 practice driving hours, how many must be completed during darkness?", opts: ["5 hours", "10 hours", "15 hours", "20 hours"], ans: 1 },
+            { id: 203, cat: "GDL & Permits", q: "GDL decals required on a permit or probationary driver's vehicle are:", opts: ["Yellow reflective decals", "Orange reflective decals", "Red reflective decals", "White reflective decals"], ans: 2 },
+
+            // 3-second rule
+            { id: 204, cat: "Safe Driving Techniques", q: "The 'three-seconds-plus rule' is used to:", opts: ["Time traffic lights", "Judge safe following distance", "Calculate stopping distance at night", "Measure distance from a school bus"], ans: 1 },
+            { id: 205, cat: "Safe Driving Techniques", q: "During bad weather, the three-second following distance should be increased to:", opts: ["4 or more seconds", "3.5 seconds", "5 seconds minimum", "10 seconds"], ans: 0 },
+
+            // 1 car length per 10 mph
+            { id: 206, cat: "Safe Driving Techniques", q: "The rule of thumb for following distance is to keep one car length (about 20 feet) for every:", opts: ["5 mph of speed", "10 mph of speed", "15 mph of speed", "20 mph of speed"], ans: 1 },
+
+            // Headlights when required
+            { id: 207, cat: "Safe Driving Techniques", q: "NJ law requires headlights to be used between:", opts: ["One hour after sunset and one hour before sunrise", "One-half hour after sunset and one-half hour before sunrise", "Sunset and sunrise", "Two hours after sunset and two hours before sunrise"], ans: 1 },
+            { id: 208, cat: "Safe Driving Techniques", q: "Headlights must also be used when visibility is:", opts: ["1,000 feet or less", "750 feet or less", "500 feet or less", "250 feet or less"], ans: 2 },
+            { id: 209, cat: "Safe Driving Techniques", q: "You must use headlights when using your windshield wipers due to:", opts: ["Only heavy rain", "Rain, snow, ice, fog, mist, or any condition that reduces visibility", "Only when visibility drops below 200 feet", "Only at night"], ans: 1 },
+
+            // Crash reporting
+            { id: 210, cat: "Vehicle Requirements & Laws", q: "If no police report is filed after a crash with injury or damage over $500, a motorist must send a written report to the MVC within:", opts: ["5 days", "10 days", "15 days", "30 days"], ans: 1 },
+            { id: 211, cat: "Emergency Situations", q: "If a vehicle stalls on railroad tracks, you should:", opts: ["Stay in the vehicle and call for help", "Try to restart the engine", "Get out immediately and move far away from the vehicle and tracks", "Put on hazard lights and wait"], ans: 2 },
+            { id: 212, cat: "Emergency Situations", q: "If your vehicle goes into water and begins to sink, you should:", opts: ["Wait until the vehicle stops moving, then open the door", "Try to open the door immediately against water pressure", "Wear your seatbelt to survive the initial impact, then escape through an open window while vehicle floats", "Call 911 and wait for rescue"], ans: 2 },
+
+            // Littering
+            { id: 213, cat: "Vehicle Requirements & Laws", q: "The fine for throwing 'dangerous objects' from a moving vehicle onto a roadway can be up to:", opts: ["$200", "$500", "$1,000", "$2,000"], ans: 2 },
+
+            // Horse-drawn vehicles
+            { id: 214, cat: "Pedestrians & Cyclists", q: "When approaching or passing a person riding or driving a horse-drawn vehicle, motorists must reduce speed to:", opts: ["15 mph or less", "25 mph or less", "35 mph or less", "Normal speed with caution"], ans: 1 },
+
+            // Inspection schedule
+            { id: 215, cat: "Vehicle Requirements & Laws", q: "Passenger vehicles (1996 and newer, more than 5 model years old) registered in NJ must pass state inspection every:", opts: ["1 year", "2 years", "3 years", "4 years"], ans: 1 },
+            { id: 216, cat: "Vehicle Requirements & Laws", q: "New passenger vehicles less than five model years old receive a dealer inspection sticker expiring:", opts: ["1 year after initial registration", "2 years after initial registration", "3 years after initial registration", "5 years after initial registration"], ans: 3 },
+
+            // Headlights / rear plate
+            { id: 217, cat: "Vehicle Requirements & Laws", q: "A vehicle's rear license plate must be lit so it is visible from how far away at night?", opts: ["25 feet", "50 feet", "75 feet", "100 feet"], ans: 1 },
+
+            // Aggressive/intoxicated driver signs
+            { id: 218, cat: "Alcohol & DUI", q: "Which of the following is a telltale sign law enforcement looks for that a driver has been drinking?", opts: ["Driving exactly the speed limit", "Weaving or having trouble maintaining a straight line", "Using turn signals", "Keeping a large following distance"], ans: 1 },
+            { id: 219, cat: "Alcohol & DUI", q: "After consuming alcohol, food will:", opts: ["Prevent a high BAC if you eat enough", "Sober up a person who has been drinking", "Slow the absorption of alcohol but NOT prevent a high BAC from heavy drinking", "Have no effect on BAC"], ans: 2 },
+
+            // Parking near stop sign / fire station
+            { id: 220, cat: "Parking", q: "You may not park within how many feet of a stop sign?", opts: ["25 feet", "35 feet", "50 feet", "75 feet"], ans: 2 },
+            { id: 221, cat: "Parking", q: "You may not park within how many feet of a railroad crossing?", opts: ["25 feet", "50 feet", "75 feet", "100 feet"], ans: 1 },
+            { id: 222, cat: "Parking", q: "You may not park within how many feet of the driveway entrance to a fire station?", opts: ["10 feet", "15 feet", "20 feet", "25 feet"], ans: 2 },
+            { id: 223, cat: "Parking", q: "On the street OPPOSITE a fire station entrance, you may not park within how many feet?", opts: ["25 feet", "50 feet", "75 feet", "100 feet"], ans: 2 },
+
+            // License validity
+            { id: 224, cat: "Vehicle Requirements & Laws", q: "How long is a NJ driver license valid?", opts: ["2 years", "3 years", "4 years", "5 years"], ans: 2 },
+
+            // Road rage
+            { id: 225, cat: "Safe Driving Techniques", q: "To report an aggressive driver in New Jersey, you should call:", opts: ["911", "*77 (from a cell phone) or (888) SAF-ROAD", "511", "*55"], ans: 1 },
+
+            // Nikhil's Law
+            { id: 226, cat: "Vehicle Requirements & Laws", q: "Nikhil's Law (enacted 2016) reinforces the dangers of failing to comply with NJ motor vehicle laws by:", opts: ["Doubling fines for all moving violations", "Establishing that illegal cell phone use causing death or injury can be charged as vehicular homicide or assault by auto", "Adding 5 points for any distracted driving violation", "Requiring all drivers to take a safety pledge annually"], ans: 1 },
+
+            // Parallel parking
+            { id: 227, cat: "Safe Driving Techniques", q: "During the road test, backing up requires the motorist to:", opts: ["Use only mirrors", "Turn head and body to look through the rear window; palming the wheel is NOT permitted", "Use the backup camera only", "Look forward while relying on side mirrors"], ans: 1 },
+            { id: 228, cat: "Safe Driving Techniques", q: "During the road test, you will be asked to back the vehicle approximately how far in a straight line?", opts: ["50 feet", "75 feet", "100 feet", "200 feet"], ans: 2 }
+        ];
+
+        // ─── BUILD CATEGORY LIST ───
+        const cats = [...new Set(QUESTIONS.map(q => q.cat))];
+        const catFiltersEl = document.getElementById('cat-filters');
+        const catSelectEl = document.getElementById('q-cat-select');
+        cats.forEach(c => {
+            const btn = document.createElement('button');
+            btn.className = 'filter-btn';
+            btn.textContent = c;
+            btn.onclick = function () { filterCat(c, this); };
+            catFiltersEl.appendChild(btn);
+
+            const opt = document.createElement('option');
+            opt.value = c;
+            opt.textContent = c;
+            catSelectEl.appendChild(opt);
+        });
+
+        // ─── STUDY MODE ───
+        function filterCat(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderStudy(cat);
+        }
+
+        function renderStudy(cat) {
+            const list = document.getElementById('q-list');
+            const qs = cat === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.cat === cat);
+            list.innerHTML = '';
+            qs.forEach((q, i) => {
+                const card = document.createElement('div');
+                card.className = 'q-card';
+                card.innerHTML = `
+      <div class="q-header" onclick="toggleAnswer(this)">
+        <div class="q-num">#${i + 1}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="q-tag">${q.cat.split(' ')[0]}</div>
+      </div>
+      <div class="q-answer">
+        <div class="answer-label">✓ Correct Answer</div>
+        <div class="answer-text">${answerDisplay(q)}</div>
+      </div>`;
+                list.appendChild(card);
+            });
+        }
+        renderStudy('all');
+
+        function toggleAnswer(header) {
+            const ans = header.nextElementSibling;
+            ans.classList.toggle('show');
+        }
+
+        // ─── HELPER: expand "all of the above" answers ───
+        function answerDisplay(q) {
+            const ansText = q.opts[q.ans];
+            const isAll = /all (of the above|the above)/i.test(ansText) || /meet all/i.test(ansText);
+            if (!isAll) return `${String.fromCharCode(65 + q.ans)}. ${ansText}`;
+            const others = q.opts
+                .filter((_, i) => i !== q.ans)
+                .map((o, i) => `<li>${String.fromCharCode(65 + i)}. ${o}</li>`)
+                .join('');
+            return `${String.fromCharCode(65 + q.ans)}. ${ansText}<ul style="margin-top:8px;padding-left:16px;opacity:.9;font-size:.93em;">${others}</ul>`;
+        }
+
+        // ─── QUIZ MODE ───
+        let quizQs = [], qIdx = 0, correct = 0, wrong = 0, answered = false;
+        let missed = [];
+
+        function startQuiz() {
+            const count = parseInt(document.getElementById('q-count-select').value);
+            const cat = document.getElementById('q-cat-select').value;
+            let pool = cat === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => q.cat === cat);
+            // shuffle
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQs = pool.slice(0, Math.min(count, pool.length));
+            qIdx = 0; correct = 0; wrong = 0; missed = [];
+            document.getElementById('quiz-setup').style.display = 'none';
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-active').style.display = 'block';
+            showQ();
+        }
+
+        function showQ() {
+            answered = false;
+            const q = quizQs[qIdx];
+            const total = quizQs.length;
+            document.getElementById('q-counter').textContent = `Question ${qIdx + 1} of ${total}`;
+            document.getElementById('q-score-live').innerHTML = `✓ ${correct} &nbsp; ✗ ${wrong}`;
+            document.getElementById('progress-bar').style.width = `${(qIdx / total) * 100}%`;
+            document.getElementById('qz-num').textContent = `QUESTION ${qIdx + 1} / ${total}`;
+            document.getElementById('qz-text').textContent = q.q;
+            const opts = document.getElementById('qz-options');
+            opts.innerHTML = '';
+            q.opts.forEach((o, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option';
+                btn.innerHTML = `<span class="letter">${String.fromCharCode(65 + i)}</span>${o}`;
+                btn.onclick = () => selectAnswer(i);
+                opts.appendChild(btn);
+            });
+            document.getElementById('qz-feedback').className = 'feedback';
+            document.getElementById('qz-feedback').innerHTML = '';
+            document.getElementById('btn-next').style.display = 'none';
+        }
+
+        function selectAnswer(i) {
+            if (answered) return;
+            answered = true;
+            const q = quizQs[qIdx];
+            const btns = document.querySelectorAll('.option');
+            btns.forEach(b => b.disabled = true);
+            btns[q.ans].classList.add('correct');
+            const fb = document.getElementById('qz-feedback');
+            if (i === q.ans) {
+                correct++;
+                btns[i].classList.add('correct');
+                fb.className = 'feedback correct-fb show';
+                fb.innerHTML = '✓ Correct!';
+            } else {
+                wrong++;
+                btns[i].classList.add('wrong');
+                fb.className = 'feedback wrong-fb show';
+                fb.innerHTML = `✗ Incorrect. The correct answer is: <strong style="color:#fff;margin-left:4px;">${answerDisplay(q)}</strong>`;
+                missed.push({ q: q.q, a: answerDisplay(q) });
+            }
+            document.getElementById('q-score-live').innerHTML = `✓ ${correct} &nbsp; ✗ ${wrong}`;
+            if (qIdx < quizQs.length - 1) {
+                document.getElementById('btn-next').style.display = 'inline-flex';
+            } else {
+                setTimeout(endQuiz, 1200);
+            }
+        }
+
+        function nextQ() {
+            qIdx++;
+            showQ();
+        }
+
+        function endQuiz() {
+            document.getElementById('quiz-active').style.display = 'none';
+            document.getElementById('quiz-results').style.display = 'block';
+            const total = qIdx + 1;
+            const pct = Math.round((correct / total) * 100);
+            document.getElementById('res-score').textContent = `${pct}%`;
+            document.getElementById('res-score').style.color = pct >= 80 ? 'var(--green)' : '#f87171';
+            const verdict = document.getElementById('res-verdict');
+            if (pct >= 80) {
+                verdict.textContent = '🎉 PASS — Great work!';
+                verdict.className = 'result-verdict pass';
+            } else {
+                verdict.textContent = '📚 Not Yet — Keep Studying!';
+                verdict.className = 'result-verdict fail';
+            }
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-total').textContent = total;
+            const ml = document.getElementById('missed-list');
+            if (missed.length > 0) {
+                ml.innerHTML = `<div class="missed-title">Questions to Review (${missed.length})</div>`;
+                missed.forEach(m => {
+                    ml.innerHTML += `<div class="missed-item"><div class="mi-q">${m.q}</div><div class="mi-a">✓ ${m.a}</div></div>`;
+                });
+            } else {
+                ml.innerHTML = `<div style="color:var(--green);text-align:center;margin-top:16px;font-weight:600;">🌟 Perfect score! All answers correct!</div>`;
+            }
+        }
+
+        function showSetup() {
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-setup').style.display = 'block';
+        }
+
+        // ─── KEY NUMBERS DATA ───
+        const KEY_NUMBERS = [
+            // SPEED LIMITS
+            { cat: "Speed Limits", num: "25 mph", label: "School zones, business & residential districts", desc: "Default unless otherwise posted. Also the max speed when passing a stopped school bus directly in front of a school.", color: "" },
+            { cat: "Speed Limits", num: "35 mph", label: "Suburban business & residential districts", desc: "Default for suburban areas unless otherwise posted.", color: "" },
+            { cat: "Speed Limits", num: "50 mph", label: "Non-posted rural roadways", desc: "Default speed on rural roads with no posted speed limit.", color: "" },
+            { cat: "Speed Limits", num: "55 mph", label: "Certain state highways", desc: "As posted on designated state highways and interstates.", color: "" },
+            { cat: "Speed Limits", num: "65 mph", label: "Certain interstate highways", desc: "Maximum speed on designated NJ interstates. Exceeding by 10+ mph doubles all fines.", color: "" },
+            { cat: "Speed Limits", num: "25 mph", label: "Passing horse-drawn vehicles", desc: "Must reduce speed to 25 mph or less when approaching or passing a rider or horse-drawn vehicle.", color: "" },
+            { cat: "Speed Limits", num: "10 mph", label: "School bus stopped in front of school", desc: "May pass from either direction at no more than 10 mph when bus is stopped directly in front of a school.", color: "" },
+            { cat: "Speed Limits", num: "15 mph", label: "Frozen dessert truck (ice cream truck)", desc: "Must slow to 15 mph when passing a stopped frozen dessert truck.", color: "" },
+
+            // DISTANCES & STOPPING
+            { cat: "Distances", num: "19 ft", label: "Total stopping distance at 10 mph", desc: "11 ft reaction + 8 ft braking.", color: "blue" },
+            { cat: "Distances", num: "53 ft", label: "Total stopping distance at 20 mph", desc: "22 ft reaction + 31 ft braking.", color: "blue" },
+            { cat: "Distances", num: "102 ft", label: "Total stopping distance at 30 mph", desc: "33 ft reaction + 69 ft braking.", color: "blue" },
+            { cat: "Distances", num: "167 ft", label: "Total stopping distance at 40 mph", desc: "44 ft reaction + 123 ft braking.", color: "blue" },
+            { cat: "Distances", num: "247 ft", label: "Total stopping distance at 50 mph", desc: "55 ft reaction + 192 ft braking.", color: "blue" },
+            { cat: "Distances", num: "343 ft", label: "Total stopping distance at 60 mph", desc: "66 ft reaction + 277 ft braking. Vehicle travels 88 ft/sec at 60 mph.", color: "blue" },
+            { cat: "Distances", num: "453 ft", label: "Total stopping distance at 70 mph", desc: "77 ft reaction + 376 ft braking.", color: "blue" },
+            { cat: "Distances", num: "¾ sec", label: "Typical driver reaction time", desc: "Under normal traffic conditions. At 60 mph you travel ~66 ft during reaction alone.", color: "blue" },
+            { cat: "Distances", num: "3 sec+", label: "Minimum safe following distance", desc: "Use the 3-seconds-plus rule. Increase to 4+ seconds in bad weather.", color: "blue" },
+            { cat: "Distances", num: "1 car / 10 mph", label: "Following distance rule of thumb", desc: "Keep one car length (~20 ft) for every 10 mph of speed.", color: "blue" },
+            { cat: "Distances", num: "100 ft", label: "Signal before turning", desc: "Must give turn signal at least 100 ft before making any turn. Same for lane changes.", color: "blue" },
+            { cat: "Distances", num: "200 ft", label: "Horn audibility requirement", desc: "Under normal conditions your horn must be audible for at least 200 ft.", color: "blue" },
+
+            // PARKING RESTRICTIONS
+            { cat: "Parking Rules", num: "10 ft", label: "Fire hydrant — no parking", desc: "Cannot park within 10 feet of a fire hydrant.", color: "red" },
+            { cat: "Parking Rules", num: "20 ft", label: "Fire station driveway — no parking", desc: "Cannot park within 20 feet of the driveway entrance to any fire station.", color: "red" },
+            { cat: "Parking Rules", num: "25 ft", label: "Crosswalk at intersection — no parking", desc: "Cannot park within 25 feet of a crosswalk at an intersection.", color: "red" },
+            { cat: "Parking Rules", num: "50 ft", label: "Stop sign — no parking", desc: "Cannot park within 50 feet of a stop sign.", color: "red" },
+            { cat: "Parking Rules", num: "50 ft", label: "Railroad crossing — no parking", desc: "Cannot park within 50 feet of a railroad crossing.", color: "red" },
+            { cat: "Parking Rules", num: "75 ft", label: "Opposite a fire station — no parking", desc: "Cannot park within 75 feet on the street directly opposite a fire station entrance.", color: "red" },
+            { cat: "Parking Rules", num: "6 in", label: "Maximum distance from curb", desc: "A vehicle may not be parked more than 6 inches from the curb (N.J.S.A. 39:4-135).", color: "red" },
+
+            // SCHOOL BUS
+            { cat: "School Bus", num: "25 ft", label: "Stop distance from school bus", desc: "Must stop at least 25 feet away from a school bus with flashing red lights on a two-lane road or multi-lane highway (lanes separated only by lines).", color: "orange" },
+            { cat: "School Bus", num: "10 mph", label: "Dual highway — other side of median", desc: "On a divided highway with a safety island or raised median, slow to 10 mph when a school bus stops on the other side.", color: "orange" },
+            { cat: "School Bus", num: "Yellow lights", label: "School bus warning lights", desc: "Yellow/amber lights flash before the bus stops. Red lights flash when it has fully stopped.", color: "orange" },
+
+            // RAILROAD CROSSINGS
+            { cat: "Railroad Crossings", num: "15 ft", label: "Stop distance from railroad crossing", desc: "Must stop at least 15 feet from a railroad crossing when red lights flash, bells ring, or gates descend.", color: "orange" },
+            { cat: "Railroad Crossings", num: "> 1 mile", label: "Train stopping distance", desc: "Most trains need more than a mile to stop if traveling at 60 mph or more. Never race a train.", color: "orange" },
+
+            // BLOOD ALCOHOL
+            { cat: "Alcohol & BAC", num: "0.08%", label: "Legal BAC limit (adults 21+)", desc: "It is illegal to drive with a BAC of 0.08% or higher (N.J.S.A. 39:4-50).", color: "red" },
+            { cat: "Alcohol & BAC", num: "0.01%", label: "Legal BAC limit (under 21)", desc: "For drivers under 21, any BAC of 0.01% or higher is illegal.", color: "red" },
+            { cat: "Alcohol & BAC", num: "0.05%", label: "Crash risk doubles", desc: "At a BAC slightly above 0.05%, the risk of causing a crash doubles.", color: "red" },
+            { cat: "Alcohol & BAC", num: "0.10%", label: "Crash risk 6× greater", desc: "At a BAC of 0.10%, the risk of causing a crash is six times greater than sober.", color: "red" },
+            { cat: "Alcohol & BAC", num: "0.15%", label: "Crash risk 25× greater", desc: "At a BAC of 0.15%, the risk of causing a crash is 25 times greater than sober.", color: "red" },
+            { cat: "Alcohol & BAC", num: "½ oz", label: "Alcohol in one standard drink", desc: "1.5 oz of 80-proof whiskey, 12 oz of beer, and 5 oz of wine all contain about ½ oz of pure alcohol.", color: "red" },
+            { cat: "Alcohol & BAC", num: "90%", label: "Alcohol processed by liver", desc: "90% of consumed alcohol is oxidized by the liver. The remaining 10% is eliminated through breath, urine, and sweat.", color: "red" },
+
+            // DUI PENALTIES
+            { cat: "DUI Penalties", num: "$250–$400", label: "1st DUI fine (BAC 0.08–0.10%)", desc: "Plus IDRC, surcharges, and possible 30-day imprisonment.", color: "red" },
+            { cat: "DUI Penalties", num: "$300–$500", label: "1st DUI fine (BAC 0.10%+)", desc: "Higher fine tier for higher BAC on first offense.", color: "red" },
+            { cat: "DUI Penalties", num: "$1,000/yr × 3", label: "Annual insurance surcharge — DUI", desc: "$1,000 per year for three years following a DUI conviction.", color: "red" },
+            { cat: "DUI Penalties", num: "12–48 hrs", label: "IDRC attendance — all DUI offenses", desc: "Mandatory participation in an Intoxicated Driver Resource Center program for every DUI offense.", color: "red" },
+            { cat: "DUI Penalties", num: "2 years", label: "License suspension — 2nd DUI offense", desc: "A second DUI offense within 10 years carries a 2-year license suspension.", color: "red" },
+            { cat: "DUI Penalties", num: "10 years", label: "License suspension — 3rd DUI offense", desc: "A third DUI offense within 10 years of the second carries a 10-year suspension.", color: "red" },
+            { cat: "DUI Penalties", num: "$500", label: "Under-21 alcohol purchase/consumption fine", desc: "Fine for a driver under 21 who buys or drinks in a licensed establishment.", color: "red" },
+
+            // POINTS SYSTEM
+            { cat: "Points System", num: "2 pts", label: "Common moving violations", desc: "Careless driving, failure to observe signals, wrong-way on one-way street, tailgating (see 5 pts), failure to keep right, improper crossing of railroad.", color: "" },
+            { cat: "Points System", num: "3 pts", label: "Improper turn / signal violations", desc: "Improper right or left turn, improper turn at traffic light, improper U-turn, failure to give proper signal.", color: "" },
+            { cat: "Points System", num: "4 pts", label: "Improper passing offenses", desc: "Improper passing on right or off roadway, improper passing in a no-passing zone, improper passing of a frozen dessert truck.", color: "" },
+            { cat: "Points System", num: "5 pts", label: "Most serious violations", desc: "Racing on highway, reckless driving, tailgating, passing on wrong side of oncoming vehicle, improper passing of a school bus.", color: "" },
+            { cat: "Points System", num: "8 pts", label: "Leaving scene — personal injury crash", desc: "Highest single-violation point penalty. Leaving scene with no injury is only 2 points.", color: "red" },
+            { cat: "Points System", num: "−3 pts/yr", label: "Point reduction for clean driving", desc: "Up to 3 points subtracted per year without a violation or suspension. Total can never go below zero.", color: "green" },
+            { cat: "Points System", num: "6 pts", label: "Surcharge threshold", desc: "Accumulating 6 or more points within 3 years triggers a point surcharge of $150 plus $25 for each point above 6.", color: "" },
+            { cat: "Points System", num: "12 pts", label: "License suspension threshold", desc: "Accumulating 12 or more points results in license suspension.", color: "red" },
+
+            // FINES & FEES
+            { cat: "Fines & Fees", num: "$200–$400", label: "Handheld cell phone — 1st offense", desc: "Using a handheld device while driving. 2nd offense: $400–$600. 3rd+: $600–$800 + 3 points.", color: "" },
+            { cat: "Fines & Fees", num: "$25–$75", label: "Snow/ice removal — no damage", desc: "Fine for failing to remove snow or ice from vehicle before driving, if no injury or property damage results.", color: "" },
+            { cat: "Fines & Fees", num: "Up to $1,500", label: "Snow/ice — causes injury or damage", desc: "If dislodged snow or ice causes injury or property damage, fine can reach $1,500.", color: "" },
+            { cat: "Fines & Fees", num: "$250–$1,000", label: "Excessive idling fine", desc: "Idling more than 3 minutes is illegal. Fine per violation.", color: "" },
+            { cat: "Fines & Fees", num: "Up to $1,000", label: "Littering — dangerous objects", desc: "Maximum fine for throwing dangerous objects from a vehicle onto a roadway.", color: "" },
+            { cat: "Fines & Fees", num: "Up to $200", label: "Failure to yield to pedestrian", desc: "Fine for failing to yield to pedestrian in a crosswalk, plus possible 2 points.", color: "" },
+            { cat: "Fines & Fees", num: "Up to $1,000", label: "Altering a driver license", desc: "Altering or presenting an altered license may result in a fine up to $1,000 and/or imprisonment.", color: "" },
+            { cat: "Fines & Fees", num: "$50–$200", label: "Failure to yield to bus re-entering traffic", desc: "Fine for not yielding to a school or commercial bus re-entering the flow of traffic.", color: "" },
+            { cat: "Fines & Fees", num: "Up to $100", label: "Obscured license plate", desc: "Fine for using a plate cover or holder that obscures lettering on the license plate.", color: "" },
+
+            // GDL RULES
+            { cat: "GDL Rules", num: "11 pm–5 am", label: "GDL restricted driving hours", desc: "Permit and probationary drivers under 21 may not drive between 11:01 pm and 5:00 am (with limited employment/religious exemptions).", color: "orange" },
+            { cat: "GDL Rules", num: "21 yrs old", label: "Supervising driver minimum age", desc: "Supervising driver must be at least 21 years old with 3+ years of NJ driving experience.", color: "orange" },
+            { cat: "GDL Rules", num: "3 yrs", label: "Supervising driver experience requirement", desc: "Must hold a valid NJ license and have a minimum of 3 years of driving experience.", color: "orange" },
+            { cat: "GDL Rules", num: "50 hrs", label: "Supervised driving required (under 21)", desc: "Minimum 50 practice hours required before road test, including 10 hours during darkness.", color: "orange" },
+            { cat: "GDL Rules", num: "10 hrs", label: "Night driving requirement", desc: "Of the 50 required supervised hours, at least 10 must be completed in darkness.", color: "orange" },
+            { cat: "GDL Rules", num: "6 months", label: "Supervised driving period (under 21)", desc: "Must complete at least 6 months of supervised driving before taking the road test.", color: "orange" },
+            { cat: "GDL Rules", num: "3 months", label: "Supervised driving period (21+)", desc: "Adults 21 and older only need 3 months of supervised driving before the road test.", color: "orange" },
+            { cat: "GDL Rules", num: "1 year", label: "Unsupervised probationary driving period", desc: "Must practice unsupervised with a probationary license for at least 1 year before getting a basic license.", color: "orange" },
+            { cat: "GDL Rules", num: "18 yrs", label: "Minimum age for basic driver license", desc: "No one under 18 may obtain an unrestricted basic NJ driver license.", color: "orange" },
+            { cat: "GDL Rules", num: "$4", label: "GDL decal fee", desc: "Two red reflective GDL decals are provided for $4 at permit issuance. Must be displayed on front and rear license plates.", color: "orange" },
+            { cat: "GDL Rules", num: "1 passenger", label: "Passenger limit — GDL permit holder", desc: "Passengers limited to dependents of the permit holder plus one additional person, unless accompanied by a parent/guardian.", color: "orange" },
+
+            // VEHICLE & LICENSE ADMIN
+            { cat: "Admin & Licensing", num: "4 years", label: "NJ driver license validity", desc: "Standard NJ driver license is valid for 4 years.", color: "blue" },
+            { cat: "Admin & Licensing", num: "1 week", label: "Report address change to MVC", desc: "Must report a change of address to the MVC within one week of moving.", color: "blue" },
+            { cat: "Admin & Licensing", num: "2 weeks", label: "Report name change to MVC", desc: "Must report a legal name change to the MVC within two weeks.", color: "blue" },
+            { cat: "Admin & Licensing", num: "60 days", label: "Get NJ license after moving here", desc: "Out-of-state drivers moving to NJ must apply for a NJ license within 60 days (CDL drivers: 30 days).", color: "blue" },
+            { cat: "Admin & Licensing", num: "1 year", label: "Drive on foreign license in NJ", desc: "A driver with a valid foreign (out-of-country) license may drive in NJ with that license for up to 1 year.", color: "blue" },
+            { cat: "Admin & Licensing", num: "60 days", label: "Title & register vehicle after moving to NJ", desc: "Must title and register a vehicle within 60 days of becoming a NJ resident.", color: "blue" },
+            { cat: "Admin & Licensing", num: "10 days", label: "Crash report deadline", desc: "If no police report is filed after a crash with injury or damage over $500, must send written report to MVC within 10 days.", color: "blue" },
+            { cat: "Admin & Licensing", num: "2 years", label: "Vehicle inspection interval", desc: "Passenger vehicles (1996+, more than 5 model years old) must pass state inspection every 2 years.", color: "blue" },
+            { cat: "Admin & Licensing", num: "5 years", label: "New car inspection exemption", desc: "New vehicles less than 5 model years old are exempt from inspection — receive a dealer sticker valid for 5 years.", color: "blue" },
+            { cat: "Admin & Licensing", num: "3 min", label: "Maximum vehicle idling time", desc: "NJ law restricts all motorists to 3 minutes of idling or less (N.J.A.C. 7:27-15.8).", color: "blue" },
+            { cat: "Admin & Licensing", num: "20/50", label: "Minimum vision for basic license", desc: "Minimum 20/50 vision (with or without corrective lenses). For sight in one eye only, that eye must meet 20/50.", color: "blue" },
+            { cat: "Admin & Licensing", num: "80%", label: "Passing score on knowledge test", desc: "Must answer at least 40 of 50 questions correctly (80%) to pass the written knowledge test.", color: "green" },
+            { cat: "Admin & Licensing", num: "50 Q", label: "Questions on the knowledge test", desc: "The NJ MVC knowledge test consists of 50 questions plus one survey question about organ donation.", color: "green" },
+            { cat: "Admin & Licensing", num: "100 ft", label: "Road test backing distance", desc: "During the road test, you will be asked to back the vehicle approximately 100 feet in a straight line.", color: "blue" },
+        ];
+
+        // ─── RENDER KEY NUMBERS ───
+        function renderNumbers(filterCat) {
+            const cats = [...new Set(KEY_NUMBERS.map(n => n.cat))];
+
+            // Build filter buttons once
+            const fb = document.getElementById('num-filters');
+            if (!fb.children.length) {
+                const allBtn = document.createElement('button');
+                allBtn.className = 'filter-btn active';
+                allBtn.textContent = 'All';
+                allBtn.onclick = () => { renderNumbers('all'); fb.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); allBtn.classList.add('active'); };
+                fb.appendChild(allBtn);
+                cats.forEach(c => {
+                    const btn = document.createElement('button');
+                    btn.className = 'filter-btn';
+                    btn.textContent = c;
+                    btn.onclick = () => { renderNumbers(c); fb.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); };
+                    fb.appendChild(btn);
+                });
+            }
+
+            const container = document.getElementById('num-content');
+            container.innerHTML = '';
+
+            const visibleCats = filterCat === 'all' ? cats : [filterCat];
+            visibleCats.forEach(cat => {
+                const items = KEY_NUMBERS.filter(n => n.cat === cat);
+                const section = document.createElement('div');
+                section.className = 'num-section';
+                section.innerHTML = `<div class="num-section-title">${cat}</div><div class="num-grid"></div>`;
+                const grid = section.querySelector('.num-grid');
+                items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'num-card';
+                    card.innerHTML = `
+        <div class="num-badge ${item.color}">${item.num}</div>
+        <div class="num-info">
+          <div class="num-label">${item.label}</div>
+          <div class="num-desc">${item.desc}</div>
+        </div>`;
+                    grid.appendChild(card);
+                });
+                container.appendChild(section);
+            });
+        }
+        renderNumbers('all');
+
+        function switchTab(t) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-' + t).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
